@@ -1,0 +1,41 @@
+Kule Source-Available License
+Copyright (c) 2026 Tuncay Asma. All rights reserved.
+
+1. Grant of License
+Subject to the terms and limitations of this License, the Licensor (Tuncay Asma)
+grants you a non-exclusive, worldwide, royalty-free, non-transferable license
+to use, copy, modify, and prepare derivative works of the Software for your own
+internal or personal self-hosted use.
+
+2. Limitations and Restrictions
+You may NOT:
+(a) Provide the Software, or any modified version or derivative work of the
+    Software, to third parties as a hosted, managed, SaaS, or commercial
+    multi-tenant control-plane service without a separate Commercial License
+    from the Licensor (see LICENSE-COMMERCIAL.md).
+(b) Circumvent, disable, bypass, or remove any license-key verification,
+    edition check, or feature-gating mechanism built into the Software.
+(c) Remove, alter, obscure, or omit any copyright notices, this LICENSE file,
+    the NOTICE file, trademark notices (see TRADEMARK.md), or visible UI
+    attribution notices ("Powered by Kule") unless authorized under a valid
+    Commercial / White-Label License.
+
+3. Attribution and Distribution
+If you distribute or deploy the Software or any derivative work permitted under
+Section 1, you must:
+- Include a complete copy of this LICENSE file and the NOTICE file;
+- Preserve all copyright headers in source files;
+- Clearly state any modifications you made; and
+- Retain visible attribution to Kule ("Powered by Kule") in user-facing UIs.
+
+4. Trademarks
+This License does not grant permission to use the trade names, trademarks,
+service marks, or logos of the Licensor ("Kule"), except as required for
+reasonable attribution under Section 3 and described in TRADEMARK.md.
+
+5. Disclaimer of Warranty and Limitation of Liability
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM
+THE SOFTWARE OR ITS USE.
