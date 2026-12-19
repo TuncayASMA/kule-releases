@@ -15,8 +15,8 @@ Copyright (c) 2026 Tuncay Asma. All rights reserved.
    contributions accepted under `CLA.md`) and offers commercial licenses for:
    - Offering Kule or a derivative as a managed hosting, reseller, or SaaS platform
    - White-labeling / removing or customizing attribution notices
-   - Commercial multi-tenant / enterprise support, SLA, and paid feature tiers
+   - Commercial single-Hub agency/enterprise management, SLA, and paid feature tiers (note: all Hub accounts are full cluster administrators)
    - OEM or proprietary product bundling
 
-For commercial licensing inquiries, contact the repository owner via
-https://github.com/TuncayASMA/kule.
+For commercial licensing and inquiries, visit https://kule.pages.dev/ or
+https://github.com/TuncayASMA/kule-releases.

@@ -9,4 +9,7 @@
 - **MCP Abuse Protection**: Unauthenticated `/mcp` requests are per-IP rate-limited and authentication failures are audit-throttled (`60s` window per IP/reason) to prevent log flooding.
 
 ## Reporting a Vulnerability
-Please report security issues privately to the repository owner rather than opening a public issue. Do not include live server IPs or credentials in reports.
+Please report security issues privately via GitHub Private Vulnerability Reporting rather than opening a public issue:
+- https://github.com/TuncayASMA/kule-releases/security/advisories/new
+
+Note: Kule is a single-Hub operator control plane — every Hub user account created with `kule admin create` has full administrative access across all active nodes. Do not include live server IPs or credentials in vulnerability reports.
