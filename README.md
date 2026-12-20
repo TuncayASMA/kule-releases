@@ -4,18 +4,18 @@ This public distribution repository hosts **SHA-256 checksum-verified release bi
 
 > **Source Availability:** The full Kule source code repository (`TuncayASMA/kule`) is private / invite-gated. Compiled releases published here are free to self-host for personal and internal infrastructure (up to 3 servers in Community edition) under [LICENSE](LICENSE). Commercial licenses (`Pro` & `Agency`) are available at **[kule.pages.dev](https://kule.pages.dev/)**.
 
-## Quick Install (`v0.4.0`)
+## Quick Install (`v0.4.1`)
 
 ```bash
-curl -fsSL https://github.com/TuncayASMA/kule-releases/releases/download/v0.4.0/install.sh -o install.sh
-sudo bash ./install.sh --version v0.4.0 --role both
+curl -fsSL https://github.com/TuncayASMA/kule-releases/releases/download/v0.4.1/install.sh -o install.sh
+sudo bash ./install.sh --version v0.4.1 --role both
 ```
 
 Or preview safely with `--dry-run` first:
 
 ```bash
-curl -fsSL https://github.com/TuncayASMA/kule-releases/releases/download/v0.4.0/install.sh -o install.sh
-sudo bash ./install.sh --version v0.4.0 --role both --dry-run
+curl -fsSL https://github.com/TuncayASMA/kule-releases/releases/download/v0.4.1/install.sh -o install.sh
+sudo bash ./install.sh --version v0.4.1 --role both --dry-run
 ```
 
 ## Links

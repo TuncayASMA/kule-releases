@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Copyright (c) 2026 Tuncay Asma. Licensed under the Kule Source-Available License (see LICENSE).
 # Hardened installer for Kule Control Plane and Node Agent.
-# Usage (public releases repo): curl -fsSL https://github.com/TuncayASMA/kule-releases/releases/download/v0.4.0/install.sh -o install.sh && sudo bash ./install.sh --role both
-# Usage (from unpacked tarball): sha256sum -c --ignore-missing SHA256SUMS && tar -xzf kule-v0.4.0-linux-amd64.tar.gz && sudo bash ./install.sh --role both --from-dir .
+# Usage (public releases repo): curl -fsSL https://github.com/TuncayASMA/kule-releases/releases/download/v0.4.1/install.sh -o install.sh && sudo bash ./install.sh --role both
+# Usage (from unpacked tarball): sha256sum -c --ignore-missing SHA256SUMS && tar -xzf kule-v0.4.1-linux-amd64.tar.gz && sudo bash ./install.sh --role both --from-dir .
 set -euo pipefail
 
 ROLE="both"
-VERSION="v0.4.0"
+VERSION="v0.4.1"
 REPO="TuncayASMA/kule-releases"
 FROM_DIR=""
 LISTEN_ADDR="unix:/run/kule/kule.sock"
@@ -23,7 +23,7 @@ Usage:
 
 Options:
   --role <hub|agent|both>   Components to install (default: both)
-  --version <vX.Y.Z>        Release tag to fetch (default: v0.4.0)
+  --version <vX.Y.Z>        Release tag to fetch (default: v0.4.1)
   --repo <owner/name>       GitHub releases repository (default: TuncayASMA/kule-releases)
   --from-dir <path>         Install from an unpacked local release bundle instead of downloading
   --listen <addr>           Hub listen address (default: unix:/run/kule/kule.sock)
@@ -266,10 +266,19 @@ fi
 if [[ "$DRY_RUN" -eq 0 && -x "$(command -v systemctl || true)" ]]; then
   systemctl daemon-reload
   if [[ "$ROLE" == "agent" || "$ROLE" == "both" ]]; then
-    systemctl enable --now kule-agent || true
+    if [[ -f /etc/kule-agent/pki/node.crt ]]; then
+      systemctl enable kule-agent || true
+      systemctl restart kule-agent || log "WARNING: failed to restart kule-agent; inspect with 'journalctl -u kule-agent -n 50'."
+    else
+      systemctl enable kule-agent || true
+      log "WARNING: /etc/kule-agent/pki/node.crt is missing; kule-agent was enabled but NOT started."
+      log "WARNING: On the Hub run: sudo kule issue-node --pki-dir /etc/kule/pki --name ${NODE_NAME} --ips 127.0.0.1,<tailscale-ip> --dns ${NODE_NAME},localhost --out /root/${NODE_NAME}-pki"
+      log "WARNING: Copy ca.crt, node.crt, and node.key (chmod 0600) to /etc/kule-agent/pki/, set listen_addr in /etc/kule-agent/agent.yaml to <tailscale-ip>:2444, then run: sudo systemctl restart kule-agent"
+    fi
   fi
   if [[ "$ROLE" == "hub" || "$ROLE" == "both" ]]; then
-    systemctl enable --now kule || true
+    systemctl enable kule || true
+    systemctl restart kule || log "WARNING: failed to restart kule; inspect with 'journalctl -u kule -n 50'."
   fi
 fi
 
@@ -279,11 +288,14 @@ cat <<'NEXT'
 Next recommended steps:
   1. Generate your offline zero-knowledge backup key (keep private key off the Hub):
        kule backup-keygen --out ./backup-age-key.txt
-     Add the printed `backup_age_recipient: "age1..."` to /etc/kule/kule.yaml.
+     Add the printed `backup_age_recipient: "age1..."` to /etc/kule/kule.yaml, then restart the Hub:
+       sudo systemctl restart kule
   2. Create your 2FA-enabled Hub administrator (hidden password prompt; use --password-stdin in scripts):
        sudo -u kule kule admin create --db /var/lib/kule/kule.db --username admin --enable-totp
   3. Expose the Hub over your Tailscale overlay (Unix socket):
        sudo tailscale serve --bg --https=2443 unix:/run/kule/kule.sock
   4. Verify mTLS, SQLite integrity, and Vault-HMAC audit chain:
        sudo -u kule kule doctor --config /etc/kule/kule.yaml
+  5. To enroll another worker node (run as root because ca.key is root:0600):
+       sudo kule issue-node --pki-dir /etc/kule/pki --name node-02 --ips 127.0.0.1,<tailscale-ip> --dns node-02,localhost --out /root/node-02-pki
 NEXT
