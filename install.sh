@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Copyright (c) 2026 Tuncay Asma. Licensed under the Kule Source-Available License (see LICENSE).
 # Hardened installer for Kule Control Plane and Node Agent.
-# Usage (public releases repo): curl -fsSL https://github.com/TuncayASMA/kule-releases/releases/download/v0.3.9/install.sh -o install.sh && sudo bash ./install.sh --role both
-# Usage (from unpacked tarball): sha256sum -c --ignore-missing SHA256SUMS && tar -xzf kule-v0.3.9-linux-amd64.tar.gz && sudo bash ./install.sh --role both --from-dir .
+# Usage (public releases repo): curl -fsSL https://github.com/TuncayASMA/kule-releases/releases/download/v0.4.0/install.sh -o install.sh && sudo bash ./install.sh --role both
+# Usage (from unpacked tarball): sha256sum -c --ignore-missing SHA256SUMS && tar -xzf kule-v0.4.0-linux-amd64.tar.gz && sudo bash ./install.sh --role both --from-dir .
 set -euo pipefail
 
 ROLE="both"
-VERSION="v0.3.9"
+VERSION="v0.4.0"
 REPO="TuncayASMA/kule-releases"
 FROM_DIR=""
 LISTEN_ADDR="unix:/run/kule/kule.sock"
@@ -23,7 +23,7 @@ Usage:
 
 Options:
   --role <hub|agent|both>   Components to install (default: both)
-  --version <vX.Y.Z>        Release tag to fetch (default: v0.3.9)
+  --version <vX.Y.Z>        Release tag to fetch (default: v0.4.0)
   --repo <owner/name>       GitHub releases repository (default: TuncayASMA/kule-releases)
   --from-dir <path>         Install from an unpacked local release bundle instead of downloading
   --listen <addr>           Hub listen address (default: unix:/run/kule/kule.sock)
@@ -280,8 +280,8 @@ Next recommended steps:
   1. Generate your offline zero-knowledge backup key (keep private key off the Hub):
        kule backup-keygen --out ./backup-age-key.txt
      Add the printed `backup_age_recipient: "age1..."` to /etc/kule/kule.yaml.
-  2. Create your 2FA-enabled Hub administrator:
-       sudo -u kule kule admin create --db /var/lib/kule/kule.db --username admin --password-stdin --enable-totp
+  2. Create your 2FA-enabled Hub administrator (hidden password prompt; use --password-stdin in scripts):
+       sudo -u kule kule admin create --db /var/lib/kule/kule.db --username admin --enable-totp
   3. Expose the Hub over your Tailscale overlay (Unix socket):
        sudo tailscale serve --bg --https=2443 unix:/run/kule/kule.sock
   4. Verify mTLS, SQLite integrity, and Vault-HMAC audit chain:
